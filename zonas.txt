@@ -1,0 +1,5 @@
+# Zonas de Aletia donde se enseña el %.
+# Una por línea: una comunidad (abre todas sus provincias) o una provincia.
+# Sin mayúsculas ni tildes da igual. "España" abre todo. Lo que empieza por # no cuenta.
+Comunidad de Madrid
+Navarra
