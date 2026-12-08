@@ -1,7 +1,7 @@
 {
-    "codigo":  2035,
-    "nombre":  "1.0.35",
-    "apk":  "https://github.com/aletia-app/aletia/releases/download/v35/Aletia-v35.apk",
-    "sha256":  "e2e0c6de4739fcc1e55d1bea4d1c86b6ea98ddd69099a928dbbbc24103326b5c",
-    "notas":  "Mejoras en el GPS y en los avisos. A partir de ahora, las versiones nuevas llegan solas desde la app."
+    "codigo":  2036,
+    "nombre":  "1.0.36",
+    "apk":  "https://github.com/aletia-app/aletia/releases/download/v36/Aletia-v36.apk",
+    "sha256":  "0909308c8e174854df3c852792886e032539195f62e8c0027c3980108013acd4",
+    "notas":  "Arranque mas seguro, presentacion nueva, retos con amigos, tus fotos tambien en la galeria y mejoras en el mapa."
 }
