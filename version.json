@@ -1,7 +1,7 @@
 {
-    "codigo":  2036,
-    "nombre":  "1.0.36",
-    "apk":  "https://github.com/aletia-app/aletia/releases/download/v36/Aletia-v36.apk",
-    "sha256":  "0909308c8e174854df3c852792886e032539195f62e8c0027c3980108013acd4",
-    "notas":  "Arranque mas seguro, presentacion nueva, retos con amigos, tus fotos tambien en la galeria y mejoras en el mapa."
+    "codigo":  2037,
+    "nombre":  "1.0.37",
+    "apk":  "https://github.com/aletia-app/aletia/releases/download/v37/Aletia-v37.apk",
+    "sha256":  "8bd89cc3bb2bf075add51d654023e07a41abc2d87c4966f827ed576a5199e17e",
+    "notas":  "Tu perfil con nombre y emoticono, ajustes mas claros, unir fotos a sus lugares, foto con las dos camaras y correo opcional."
 }
