@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.aletia",
+      "sha256_cert_fingerprints": [
+        "02:B1:7F:8B:A3:FA:A7:11:06:06:1F:D5:89:8F:1A:20:3C:51:4D:F0:3F:20:42:4C:00:02:F9:CE:F8:AE:AC:5D"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.aletia.pruebaenlace",
+      "sha256_cert_fingerprints": [
+        "EB:1A:66:49:61:6C:28:7D:F8:3E:9F:5A:A2:33:44:FB:CB:51:08:8C:65:48:D6:EE:38:B7:EB:F8:2B:71:B7:F7"
+      ]
+    }
+  }
+]
