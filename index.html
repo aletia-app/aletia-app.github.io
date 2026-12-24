@@ -3,27 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aletia</title>
-<meta name="description" content="Aletia: el mapa se destapa por donde andas. Próximamente para Android.">
+<title>Aletia: el mapa se destapa por donde andas</title>
+<meta name="description" content="Aletia es una app gratis para Android: tu ciudad empieza cubierta de niebla y se destapa por donde andas.">
+<meta property="og:title" content="Aletia">
+<meta property="og:description" content="Tu ciudad empieza cubierta de niebla. Se destapa por donde andas.">
+<meta property="og:image" content="https://aletia-app.github.io/img/icono-180.png">
+<meta property="og:url" content="https://aletia-app.github.io/">
+<link rel="icon" href="img/icono-180.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <style>
-  :root { --fondo: #f6f4ef; --texto: #1d1d1f; --suave: #6b6b70; --ambar: #f5b301; }
-  @media (prefers-color-scheme: dark) { :root { --fondo: #141416; --texto: #f2f2f2; --suave: #a1a1a6; } }
+  :root { --noche: #14161d; --noche2: #1f222c; --claro: #f4f4f6; --suave: #b3b6c0; --ambar: #ffc107; --papel: #f6f4ef; --tinta: #1d1d1f; --gris: #5d5d63; --linea: #dcd8ce; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
-         background: var(--fondo); color: var(--texto);
-         font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 32rem; text-align: center; }
-  h1 { font-size: 2.6rem; margin: 0 0 .25rem; letter-spacing: -.02em; }
-  h1 span { color: var(--ambar); }
-  p { margin: .5rem 0; }
-  .suave { color: var(--suave); font-size: .95rem; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .caja { max-width: 62rem; margin: 0 auto; padding: 0 20px; }
+  a { color: inherit; }
+  header { background: var(--noche); color: var(--claro); padding: 28px 0 44px; }
+  .marca { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.15rem; }
+  .marca img { width: 44px; height: 44px; border-radius: 11px; }
+  h1 { font-size: clamp(2.1rem, 7vw, 3.5rem); line-height: 1.08; letter-spacing: -.025em; margin: 32px 0 14px; max-width: 14ch; }
+  h2 { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 14px; }
+  h3 { font-size: 1.05rem; margin: 0 0 4px; }
+  p { margin: 0 0 12px; }
+  .lema { color: var(--suave); font-size: 1.12rem; max-width: 36rem; }
+  .boton { display: inline-block; background: var(--ambar); color: #1a1400; font-weight: 700; font-size: 1.1rem; text-decoration: none; padding: 15px 28px; border-radius: 999px; margin: 12px 0 10px; }
+  .boton:hover { background: #ffd04a; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+  .pie-boton { color: var(--suave); font-size: .93rem; margin: 0; }
+  .aviso { background: var(--noche2); border-left: 4px solid var(--ambar); border-radius: 8px; padding: 14px 16px; margin: 18px 0 0; max-width: 36rem; }
+  .aviso p { margin: 0; }
+  [hidden] { display: none !important; }
+  .fotos { background: var(--noche); color: var(--claro); padding: 0 0 56px; }
+  .tira { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  figure { margin: 0; }
+  figure img { width: 100%; max-width: 270px; height: auto; display: block; margin: 0 auto 14px; border-radius: 22px; border: 1px solid #3a3e4b; }
+  figcaption { color: var(--suave); text-align: center; font-size: .97rem; max-width: 270px; margin: 0 auto; }
+  figcaption b { color: var(--claro); display: block; }
+  section.texto { padding: 48px 0 0; }
+  section.texto .caja > * { max-width: 42rem; }
+  ol { padding: 0; margin: 20px 0 0; list-style: none; counter-reset: paso; }
+  ol li { counter-increment: paso; position: relative; padding: 0 0 20px 50px; }
+  ol li::before { content: counter(paso); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--tinta); color: var(--papel); display: grid; place-items: center; font-weight: 700; }
+  details { border-top: 1px solid var(--linea); padding: 14px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--linea); }
+  summary { font-weight: 650; cursor: pointer; }
+  details p { margin: 10px 0 0; }
+  code { overflow-wrap: anywhere; font-size: .85em; }
+  footer { margin-top: 56px; border-top: 1px solid var(--linea); padding: 24px 0 40px; color: var(--gris); font-size: .93rem; }
+  @media (max-width: 720px) {
+    .tira { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px; padding-bottom: 10px; }
+    figure { flex: 0 0 74%; scroll-snap-align: center; }
+    .boton { display: block; text-align: center; }
+  }
 </style>
 </head>
 <body>
+<header>
+  <div class="caja">
+    <div class="marca"><img src="img/icono.webp" alt="" width="44" height="44">Aletia</div>
+    <h1>Tu ciudad empieza a oscuras</h1>
+    <p class="lema">El mapa está cubierto de niebla y se destapa por donde andas. Sal a la calle y descubre cuánto te falta por conocer de tu propio barrio.</p>
+    <div id="descarga">
+      <a class="boton" id="boton" href="https://github.com/aletia-app/aletia/releases/latest">Descargar para Android</a>
+      <p class="pie-boton"><span id="version">Última versión</span> · gratis · sin anuncios · unos 45 MB</p>
+    </div>
+    <div class="aviso" id="iphone" hidden><p><b>Aletia no está para iPhone.</b> Por ahora solo funciona en móviles Android. Si tienes uno a mano, abre en él esta misma página.</p></div>
+    <div class="aviso" id="ordenador" hidden><p><b>¿Estás en el ordenador?</b> Abre <b>aletia-app.github.io</b> en tu móvil Android y descárgala desde ahí.</p></div>
+  </div>
+</header>
+
+<div class="fotos">
+  <div class="caja tira">
+    <figure><img src="img/mapa.webp" width="540" height="1110" alt="Mapa cubierto de niebla con un camino destapado y cuatro tesoros ocultos por descubrir"><figcaption><b>Anda y se abre</b>Se destapan 15 metros a tu alrededor, y lo que abres no se vuelve a cerrar.</figcaption></figure>
+    <figure><img src="img/barrio.webp" width="540" height="1110" alt="Panel con el porcentaje descubierto de un barrio: 0,350 % de Chamberí"><figcaption><b>Mira cuánto llevas</b>De tu barrio, tu distrito, tu municipio y tu provincia.</figcaption></figure>
+    <figure><img src="img/descubierto.webp" width="360" height="740" alt="Ficha de un sitio recién descubierto, la Carabela Santa María, con su historia"><figcaption><b>Encuentra tesoros</b>Acércate a un «?» y descubre qué hay y su historia.</figcaption></figure>
+  </div>
+</div>
+
 <main>
-  <h1>Aletia<span>.</span></h1>
-  <p>El mapa está cubierto de niebla. Se destapa por donde andas.</p>
-  <p class="suave">Próximamente, solo para Android.</p>
+<section class="texto" id="instalar">
+  <div class="caja">
+    <h2>Cómo se instala</h2>
+    <p>Aletia no está en Google Play: se descarga desde aquí. Por eso Android te pedirá permiso antes de instalarla. Es normal, y solo pasa la primera vez.</p>
+    <ol>
+      <li><h3>Pulsa «Descargar para Android»</h3><p>Si el navegador avisa de que el archivo puede ser dañino, es el aviso que da con cualquier app de fuera de Google Play. Acepta la descarga.</p></li>
+      <li><h3>Abre el archivo descargado</h3><p>Toca el aviso de descarga terminada, o búscalo en la carpeta Descargas. Se llama <b>Aletia</b> y acaba en <b>.apk</b>.</p></li>
+      <li><h3>Da permiso a tu navegador</h3><p>Android dirá que no puede instalar apps de esa fuente. Pulsa <b>Ajustes</b>, activa <b>Permitir de esta fuente</b> y vuelve atrás. Después puedes quitar ese permiso.</p></li>
+      <li><h3>Pulsa «Instalar»</h3><p>Si Google Play Protect te propone analizar la app, deja que la analice.</p></li>
+      <li><h3>Ábrela y permite la ubicación</h3><p>Elige la ubicación <b>precisa</b>. Sin ella Aletia no puede saber por dónde andas.</p></li>
+    </ol>
+    <p>Los textos cambian un poco según la marca del móvil. Las versiones nuevas te las ofrece la propia app.</p>
+  </div>
+</section>
+
+<section class="texto">
+  <div class="caja">
+    <h2>Antes de descargarla</h2>
+    <details><summary>¿Funciona en toda España?</summary><p>El mapa se destapa en toda España. El porcentaje de tu barrio se va abriendo por zonas. Hoy está en: <span id="zonas">Comunidad de Madrid y Navarra</span>. Si la tuya aún no está, lo que andes ya cuenta para cuando se abra.</p></details>
+    <details><summary>¿Qué móvil necesito?</summary><p>Un Android 7 o posterior de 64 bits, que son casi todos los de los últimos años. No hay versión para iPhone.</p></details>
+    <details><summary>¿Quién ve por dónde ando?</summary><p>Aletia no manda tu recorrido a ningún servidor suyo: se guarda en tu móvil. Para dibujar el mapa sí se piden imágenes de la zona que miras a un proveedor de mapas.</p></details>
+    <details><summary>¿Y si cambio de móvil?</summary><p>Haz una copia en Ajustes › Copia de seguridad › Guardar todo, pásala al móvil nuevo y usa Importar todo. Si borras la app sin copia, puedes perder tu mapa.</p></details>
+    <details><summary>¿Cómo sé que el archivo es el bueno?</summary><p>Si sabes comprobarlo, el SHA-256 de la última versión es <code id="sha">el que figura en version.json</code>.</p></details>
+  </div>
+</section>
 </main>
+
+<footer><div class="caja">Contacto: <a href="mailto:aletia.app@gmail.com">aletia.app@gmail.com</a><br>Mapa: © colaboradores de OpenStreetMap, © CARTO. Las imágenes son pantallas de ejemplo de la app.</div></footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent;
+  var iphone = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (iphone) { $('iphone').hidden = false; $('descarga').hidden = true; }
+  else if (!/Android/.test(ua)) $('ordenador').hidden = false;
+  // El boton sale de version.json, el mismo que lee la app. Si algo falla,
+  // se queda el enlace a la ultima version en GitHub.
+  fetch('version.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (v) {
+    if (!/^https:\/\/github\.com\/aletia-app\/aletia\/releases\/download\/[\w.-]+\/[\w.-]+\.apk$/.test(v.apk)) return;
+    $('boton').href = v.apk;
+    $('version').textContent = 'Versión ' + v.nombre;
+    if (/^[0-9a-f]{64}$/i.test(v.sha256)) $('sha').textContent = v.sha256;
+  }).catch(function () {});
+  fetch('zonas.txt').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
+    var z = t.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s && s[0] !== '#'; });
+    if (z.length) $('zonas').textContent = z.length > 1 ? z.slice(0, -1).join(', ') + ' y ' + z[z.length - 1] : z[0];
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
